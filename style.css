@@ -1,0 +1,550 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #fff;
+  color: #000;
+  overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(14px);
+  border-radius: 999px;
+  gap: 24px;
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.navbar.active {
+  padding: 8px 16px;
+  gap: 16px;
+}
+
+.hero-name-in-nav a {
+  display: none;
+  font-family: 'Inter', sans-serif;
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  position: relative;
+}
+
+.hero-name-in-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #ff7a00;
+  transition: 0.4s ease;
+}
+
+.hero-name-in-nav a:hover::after {
+  width: 100%;
+}
+
+.navbar.active .hero-name-in-nav a {
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 13px;
+  color: #000;
+  opacity: .6;
+  transition: .3s;
+  position: relative;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #ff7a00;
+  transition: .4s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-media {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  clip-path: inset(20% 12% 20% 10%);
+  transition: clip-path 1.4s cubic-bezier(0.7, -0.4, 0.3, 1.4),
+              transform 1.4s cubic-bezier(0.7, -0.4, 0.3, 1.4);
+}
+
+body.loaded-video .hero-media video {
+  clip-path: inset(0);
+  transform: scale(1);
+}
+
+.hero-center {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+body.loaded-hero .hero-center {
+  opacity: 1;
+}
+
+/* ================= HERO TEXT ================= */
+.hero-name,
+.hero-sub {
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: clamp(80px, 10vw, 140px);
+  color: #000; /* basis zwart */
+  position: relative;
+  overflow: hidden; /* zodat de bolletjes niet buiten tekst zichtbaar zijn */
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff7a00; /* wit bolletje */
+  pointer-events: none; /* zodat het niet de muis blokkeert */
+  opacity: 0.8;
+}
+
+/* Naam groot */
+.hero-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 10vw, 140px);
+  letter-spacing: 4px;
+}
+
+/* Subtitel kleiner */
+.hero-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(18px, 2.5vw, 24px);
+  margin-top: 6px;
+  display: block;
+  letter-spacing: 3px;
+}
+
+
+
+/* ================= VISION ================= */
+.vision {
+  position: relative;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vision-text {
+  font-family: 'Bebas Neue', sans-serif;
+ 
+  font-size: clamp(75px, 12vw, 175px);
+  letter-spacing: 6px;
+
+  font-weight: 1200;
+  color: #2f2f2f;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+
+.vision-text:hover {
+  color: #fff;
+  text-shadow:
+    0 0 3px rgba(255,255,255,1),
+    0 0 10px rgba(255,150,50,0.8),
+    0 0 20px rgba(255,122,0,0.6),
+    0 0 40px rgba(255,122,0,0.4);
+}
+/* Gebogen pijl */
+.vision-arrow {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(255,122,0,0.4));
+  animation: arrow-bounce 2s infinite ease-in-out;
+}
+
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* Cursor rondje */
+.cursor-circle {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #ff7a00;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0.7;
+  transition: transform 0.1s linear;
+}
+.vision.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ================= P TITLE ================= */
+.Ptitle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 180px;
+}
+
+.Ptitle h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 8vw, 120px);
+  letter-spacing: 4px;
+  color: #000;
+  position: relative;
+}
+
+.Ptitle h2::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff7a00;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  box-shadow:
+    0 0 10px rgba(255,122,0,0.8),
+    0 0 25px rgba(255,122,0,0.4);
+}
+
+.Ptitle h2:hover::after {
+  opacity: 1;
+}
+
+.Ptitle h2::after {
+  left: var(--x);
+  top: var(--y);
+}
+
+/* ================= PROJECTS ================= */
+.projects {
+  padding: 140px 10%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 80px;
+}
+
+.project {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.project-img {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.project-img img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-img {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+
+  box-shadow: 0 0 0 0 rgba(255,122,0,0.3);
+
+  transition: 
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* container voor lijnen */
+.project-img::before,
+.project-img::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-top: 2px solid #ff7a00;
+  border-left: 2px solid #ff7a00;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* linkerboven hoek */
+.project-img::before {
+  top: 12px;
+  left: 12px;
+}
+
+/* rechteronder hoek (2e lijn) */
+.project-img::after {
+  bottom: 12px;
+  right: 12px;
+  border-top: none;
+  border-left: none;
+  border-bottom: 2px solid #ff7a00;
+  border-right: 2px solid #ff7a00;
+}
+
+.project:hover .project-img {
+  transform: scale(1.02);
+  box-shadow: 
+    0 0 20px 4px rgba(255,122,0,0.3),
+    0 0 40px 8px rgba(255,122,0,0.15);
+}
+
+.project:hover .project-img::before,
+.project:hover .project-img::after {
+  width: 25px;
+  height: 25px;
+  opacity: 1;
+}
+
+.project:hover .project-img::after {
+  opacity: 1;
+}
+
+.project-info {
+  margin-top: 12px;
+}
+
+.project-title {
+  font-size: 18px;
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+}
+
+.project-title::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #ff7a00;
+  transition: 0.4s ease;
+}
+
+.project:hover .project-title::after {
+  width: 100%;
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= ABOUT ================= */
+.about {
+  padding: 160px 10%;
+}
+
+.about-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-text {
+  font-size: 20px;
+  line-height: 1.8;
+  margin-bottom: 60px;
+  max-width: 700px;
+}
+
+
+/* ================= IMAGE ================= */
+.about-image {
+  perspective: 1000px; /* 3D effect */
+  position: relative;
+  overflow: visible; /* zodat de hover rand zichtbaar blijft */
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 20px;
+  
+  /* startpositie: zijwaarts */
+  transform: rotateY(25deg) rotateX(0deg) scale(0.9);
+  opacity: 0;
+  
+  /* subtiele oranje rand */
+  box-shadow: 0 0 0 0 rgba(255,122,0,0.3);
+  
+  transition: 
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1s ease,
+    box-shadow 1s ease;
+}
+
+/* active state: foto draait naar voren */
+.about-image.active img {
+  transform: rotateY(0deg) rotateX(0deg) scale(1);
+  opacity: 1;
+  box-shadow: 0 0 20px 4px rgba(255,122,0,0.3); /* lichte oranje rand */
+}
+
+/* optioneel: hover effect op foto */
+.about-image:hover img {
+  transform: rotateY(0deg) rotateX(0deg) scale(1.02);
+  box-shadow: 0 0 30px 6px rgba(255,122,0,0.4);
+}
+
+.skills {
+  max-width: 500px;
+}
+
+.skill {
+  margin-bottom: 30px;
+}
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.skill-bar {
+  width: 100%;
+  height: 6px;
+  background: #eee;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  width: 0;
+  background: #ff7a00;
+  border-radius: 999px;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+} 
+.contact {
+  padding: 120px 10%;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+.contact-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 8vw, 120px);
+  margin-bottom: 40px;
+  letter-spacing: 4px;
+}
+
+.contact-info {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  line-height: 2;
+}
+
+.contact-info a {
+  color: #ff7a00;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+:root {
+  --apple-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+.linkedin-icon {
+  width: 40px;
+  height: auto;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.linkedin-icon:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
